@@ -1,0 +1,94 @@
+<app-page-header title="Plan your event" lead="Share the date, the guest count and the kind of food you have in mind. We reply with a menu and a quote." />
+
+<section class="section">
+  <div class="container layout">
+    <aside class="info">
+      <h2>Talk to us</h2>
+      <ul>
+        <li><span class="ic"><app-icon name="phone" /></span><div><strong>Phone</strong><a [href]="site.phoneHref">{{ site.phoneDisplay }}</a></div></li>
+        <li><span class="ic"><app-icon name="message-circle" /></span><div><strong>WhatsApp</strong><span>Use the enquiry form and send it straight to our WhatsApp.</span></div></li>
+        <li><span class="ic"><app-icon name="mail" /></span><div><strong>Email</strong><a [href]="'mailto:' + site.email">{{ site.email }}</a></div></li>
+        <li><span class="ic"><app-icon name="map-pin" /></span><div><strong>Kitchen</strong>@for (l of site.addressLines; track l) { <span>{{ l }}</span> }</div></li>
+        <li><span class="ic"><app-icon name="clock" /></span><div><strong>Hours</strong><span>{{ site.hours }}</span></div></li>
+      </ul>
+    </aside>
+
+    <div class="panel">
+      <div class="chips tabs" role="group" aria-label="Form type">
+        <button type="button" class="chip" [attr.aria-pressed]="tab() === 'enquiry'" (click)="tab.set('enquiry'); notice.set('')">Catering enquiry</button>
+        <button type="button" class="chip" [attr.aria-pressed]="tab() === 'message'" (click)="tab.set('message'); notice.set('')">General message</button>
+      </div>
+
+      @if (tab() === 'enquiry') {
+        <form [formGroup]="enquiry" novalidate (ngSubmit)="sendWhatsApp()">
+          <div class="field-row">
+            <div class="field">
+              <label for="e-name">Your name</label>
+              <input id="e-name" formControlName="name" autocomplete="name" />
+              @if (showError('enquiry', 'name')) { <span class="error">Enter your name.</span> }
+            </div>
+            <div class="field">
+              <label for="e-phone">Phone number</label>
+              <input id="e-phone" type="tel" formControlName="phone" autocomplete="tel" />
+              @if (showError('enquiry', 'phone')) { <span class="error">Enter a valid phone number, for example +91 98765 43210.</span> }
+            </div>
+          </div>
+          <div class="field">
+            <label for="e-email">Email (optional)</label>
+            <input id="e-email" type="email" formControlName="email" autocomplete="email" />
+            @if (showError('enquiry', 'email')) { <span class="error">Enter a valid email address.</span> }
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="e-type">Event type</label>
+              <select id="e-type" formControlName="eventType">
+                <option value="" disabled>Choose one</option>
+                @for (t of eventTypes; track t) { <option [value]="t">{{ t }}</option> }
+              </select>
+              @if (showError('enquiry', 'eventType')) { <span class="error">Choose an event type.</span> }
+            </div>
+            <div class="field">
+              <label for="e-date">Event date</label>
+              <input id="e-date" type="date" formControlName="eventDate" [min]="today" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="e-guests">Number of guests</label>
+            <input id="e-guests" inputmode="numeric" formControlName="guests" />
+            @if (showError('enquiry', 'guests')) { <span class="error">Enter the approximate number of guests, as digits.</span> }
+          </div>
+          <div class="field">
+            <label for="e-msg">Message</label>
+            <textarea id="e-msg" rows="4" formControlName="message" placeholder="Venue, preferred dishes, dietary needs..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn--whatsapp"><app-icon name="message-circle" [size]="20" /> Send on WhatsApp</button>
+            <button type="button" class="btn btn--ghost" style="color: var(--forest)" (click)="sendEnquiryEmail()"><app-icon name="mail" [size]="20" /> Send by email</button>
+          </div>
+        </form>
+      } @else {
+        <form [formGroup]="message" novalidate (ngSubmit)="sendMessageEmail()">
+          <div class="field">
+            <label for="m-name">Your name</label>
+            <input id="m-name" formControlName="name" autocomplete="name" />
+            @if (showError('message', 'name')) { <span class="error">Enter your name.</span> }
+          </div>
+          <div class="field">
+            <label for="m-email">Email</label>
+            <input id="m-email" type="email" formControlName="email" autocomplete="email" />
+            @if (showError('message', 'email')) { <span class="error">Enter a valid email address.</span> }
+          </div>
+          <div class="field">
+            <label for="m-msg">Message</label>
+            <textarea id="m-msg" rows="5" formControlName="message"></textarea>
+            @if (showError('message', 'message')) { <span class="error">Write a short message.</span> }
+          </div>
+          <button type="submit" class="btn btn--dark"><app-icon name="send" [size]="20" /> Send by email</button>
+        </form>
+      }
+
+      <p class="hint">This website has no server. Sending opens WhatsApp or your email app with your details filled in, and you press send there.</p>
+      @if (notice()) { <p class="notice" role="status">{{ notice() }}</p> }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,118 @@
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1>Every Celebration Deserves Exceptional Food.</h1>
+      <p class="lead">Weddings, office lunches and family functions, cooked fresh from regional recipes and served with the care of a host.</p>
+      <div class="btn-row">
+        <a routerLink="/services" class="btn btn--primary">Explore Our Services</a>
+        <a routerLink="/contact" class="btn btn--dark">Plan Your Event</a>
+      </div>
+    </div>
+
+    <svg class="hero__plate" viewBox="0 0 520 520" role="img" aria-label="A brass thali surrounded by bowls of curry, rice and sweets">
+      <defs>
+        <radialGradient id="brass" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#f1d98f" /><stop offset="0.6" stop-color="#c9992f" /><stop offset="1" stop-color="#8d6a1c" />
+        </radialGradient>
+      </defs>
+      <circle cx="262" cy="272" r="244" fill="#000" opacity="0.1" />
+      <circle cx="260" cy="260" r="244" fill="url(#brass)" />
+      <circle cx="260" cy="260" r="216" fill="#fbf7ec" />
+      <circle cx="260" cy="260" r="200" fill="none" stroke="#c9992f" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" />
+      @for (b of bowls; track b.i) {
+        <g class="bowl" [style.--i]="b.i">
+          <circle [attr.cx]="b.x" [attr.cy]="b.y" r="46" fill="url(#brass)" />
+          <circle [attr.cx]="b.x" [attr.cy]="b.y" r="36" [attr.fill]="b.fill" />
+          <circle [attr.cx]="b.x - 11" [attr.cy]="b.y - 12" r="9" fill="#fff" opacity="0.2" />
+        </g>
+      }
+      <g class="bowl" style="--i: 6">
+        <circle cx="260" cy="260" r="76" fill="url(#brass)" />
+        <circle cx="260" cy="260" r="64" fill="#f3ebd6" />
+        <circle cx="260" cy="260" r="48" fill="#e9c46a" />
+        <circle cx="244" cy="246" r="14" fill="#fff" opacity="0.25" />
+        <circle cx="270" cy="272" r="7" fill="#4f7a3a" /><circle cx="282" cy="250" r="5" fill="#b4502c" /><circle cx="248" cy="278" r="5" fill="#b4502c" />
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="section section--paper about">
+  <div class="container about__grid">
+    <div class="about__img arch"><app-food-art tone="wedding" [seed]="31" alt="A wedding feast on banana leaves" /></div>
+    <div>
+      <h2>A kitchen that feeds guests the way it feeds family.</h2>
+      <p>Sankar began with one rule: if we would not serve it at our own table, it does not leave the kitchen. Our cooks work from regional recipes, grind their masalas in small batches and prepare every event menu on the morning itself.</p>
+      <p>Whether it is a banana-leaf sadhya or a live dosa counter, we plan the food, the service and the timing so you can spend the day with your guests.</p>
+      <a routerLink="/about" class="btn btn--ghost" style="color: var(--forest)">Read our story</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-heading title="Catering for every kind of celebration" lead="Pick the occasion and we will shape the menu, service style and timing around it." />
+    <div class="grid grid--4">
+      @for (s of services; track s.slug) { <app-service-card [service]="s" /> }
+    </div>
+    <p class="more"><a routerLink="/services" class="btn btn--dark">See all eight services</a></p>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <app-section-heading title="Dishes our guests ask about" lead="A taste of the signature menu. The full range is on the menu page, and every item can be tailored to your event." />
+    <div class="grid grid--4">
+      @for (d of dishes; track d.name; let i = $index) { <app-dish-card [dish]="d" [seed]="i + 3" /> }
+    </div>
+    <p class="more"><a routerLink="/menu" class="btn btn--primary">Browse the full menu</a></p>
+  </div>
+</section>
+
+<section class="section section--forest">
+  <div class="container">
+    <app-section-heading title="Why families and companies come back" />
+    <div class="grid grid--4 reasons">
+      @for (r of reasons; track r.title) {
+        <div class="reason">
+          <app-icon [name]="r.icon" [size]="34" />
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-heading title="Kind words from the tables we have served" />
+    <div class="grid grid--3">
+      @for (t of testimonials; track t.name) {
+        <figure class="quote">
+          <div class="stars" aria-label="Five stars">
+            @for (n of [1, 2, 3, 4, 5]; track n) { <app-icon name="star" [size]="18" /> }
+          </div>
+          <blockquote>{{ t.quote }}</blockquote>
+          <figcaption><strong>{{ t.name }}</strong><span>{{ t.event }}</span></figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <app-section-heading title="From our kitchens and events" />
+    <div class="mosaic">
+      @for (g of gallery; track g.id; let i = $index) {
+        <a routerLink="/gallery" class="mosaic__item" [class.big]="i === 0" [attr.aria-label]="g.title">
+          <app-food-art [tone]="g.tone" [seed]="g.id" [src]="g.image" [alt]="g.title" />
+        </a>
+      }
+    </div>
+    <p class="more"><a routerLink="/gallery" class="btn btn--dark">Open the gallery</a></p>
+  </div>
+</section>
+
+<app-cta-band title="Planning something special?" />

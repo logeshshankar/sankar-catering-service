@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+out-tsc/
+.angular/
+.sass-cache/
+coverage/
+tmp/
+
+# Environment secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

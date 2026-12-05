@@ -1,0 +1,14 @@
+.layout { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 960px) { .layout { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; } }
+
+.info ul { display: grid; gap: 1.4rem; margin-top: 1.5rem; }
+.info li { display: flex; gap: 1rem; align-items: flex-start; }
+.info li div { display: grid; line-height: 1.5; }
+.info a { color: var(--terracotta-2); font-weight: 600; word-break: break-word; }
+.info span:not(.ic) { color: var(--muted); }
+.ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50% 50% 50% 6px; background: var(--forest); color: var(--gold-soft); }
+
+.panel { background: var(--paper); border: 1.5px solid var(--line); border-radius: 26px; padding: clamp(1.4rem, 4vw, 2.5rem); }
+.tabs { margin-bottom: 1.75rem; }
+.hint { margin: 1.5rem 0 0; font-size: 0.92rem; color: var(--muted); }
+.notice { margin: 1rem 0 0; padding: 0.9rem 1.1rem; border-radius: 12px; background: var(--gold-soft); color: var(--forest); font-weight: 600; }
