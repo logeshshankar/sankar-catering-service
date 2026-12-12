@@ -1,13 +1,14 @@
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Icon } from '../../shared/components/icon';
+import { InstallPrompt } from '../../shared/components/install-prompt';
 import { SITE } from '../../core/config/site.config';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { EnquiryService } from '../../core/services/enquiry.service';
 
 @Component({
   selector: 'app-main-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, InstallPrompt],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss',
   host: {
@@ -31,8 +32,12 @@ export class MainLayout {
   ];
   private readonly burger = viewChild<ElementRef<HTMLButtonElement>>('burger');
 
-  protected toggle(): void { this.menuOpen.update((v) => !v); }
-  protected close(): void { this.menuOpen.set(false); }
+  protected toggle(): void {
+    this.menuOpen.update((v) => !v);
+  }
+  protected close(): void {
+    this.menuOpen.set(false);
+  }
 
   protected onEscape(): void {
     if (!this.menuOpen()) return;
