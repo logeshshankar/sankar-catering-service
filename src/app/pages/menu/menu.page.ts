@@ -4,6 +4,7 @@ import { CtaBand } from '../../components/cta-band/cta-band';
 import { DishCard } from '../../components/dish-card/dish-card';
 import { PageHeader } from '../../shared/components/page-header';
 import { DISHES, MENU_CATEGORIES } from '../../data/menu.data';
+import { PHOTO_CREDITS } from '../../data/photo-credits';
 import { MenuCategoryId } from '../../shared/models';
 
 @Component({
@@ -40,6 +41,24 @@ import { MenuCategoryId } from '../../shared/models';
         }
 
         <p class="note">Looking for something not listed? <a routerLink="/contact">Tell us</a>. We cook custom menus, regional specialities and family recipes.</p>
+
+        <details class="credits">
+          <summary>Photo credits</summary>
+          <p>Some dish photographs are licensed from Wikimedia Commons. Images are cropped and resized for this site.</p>
+          <ul>
+            @for (c of credits; track c.dish) {
+              <li>
+                {{ c.dish }} — {{ c.artist }} ·
+                @if (c.licenseUrl) {
+                  <a [href]="c.licenseUrl" target="_blank" rel="noopener">{{ c.license }}</a>
+                } @else {
+                  {{ c.license }}
+                }
+                · <a [href]="c.source" target="_blank" rel="noopener">source</a>
+              </li>
+            }
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -51,10 +70,16 @@ import { MenuCategoryId } from '../../shared/models';
     .empty { padding: 2rem; border: 1.5px dashed var(--line); border-radius: 18px; }
     .note { margin: 2.5rem 0 0; max-width: none; color: var(--muted); }
     .note a { color: var(--terracotta-2); font-weight: 600; }
+    .credits { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    .credits summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .credits p { margin: 0.75rem 0 0; }
+    .credits ul { display: grid; gap: 0.35rem; margin: 0.75rem 0 0; padding-left: 1.1rem; }
+    .credits a { color: var(--terracotta-2); }
   `,
 })
 export class MenuPage {
   protected readonly categories = MENU_CATEGORIES;
+  protected readonly credits = PHOTO_CREDITS;
   protected readonly category = signal<MenuCategoryId | 'all'>('all');
   protected readonly diet = signal<'all' | 'veg' | 'non-veg'>('all');
   protected readonly visible = computed(() =>
