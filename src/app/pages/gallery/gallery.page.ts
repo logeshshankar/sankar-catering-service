@@ -3,11 +3,13 @@ import { CtaBand } from '../../components/cta-band/cta-band';
 import { Lightbox } from '../../components/lightbox/lightbox';
 import { FoodArt } from '../../shared/components/food-art';
 import { PageHeader } from '../../shared/components/page-header';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { TiltDirective } from '../../shared/directives/tilt.directive';
 import { GALLERY, GALLERY_FILTERS } from '../../data/gallery.data';
 
 @Component({
   selector: 'app-gallery-page',
-  imports: [PageHeader, FoodArt, Lightbox, CtaBand],
+  imports: [PageHeader, FoodArt, Lightbox, CtaBand, TiltDirective, RevealDirective],
   template: `
     <app-page-header title="Gallery" lead="Plates, counters and tables from the events we have cooked for." />
 
@@ -21,7 +23,7 @@ import { GALLERY, GALLERY_FILTERS } from '../../data/gallery.data';
 
         <div class="tiles">
           @for (g of visible(); track g.id; let i = $index) {
-            <button type="button" class="tile" (click)="open.set(i)" [attr.aria-label]="'Open ' + g.title">
+            <button type="button" class="tile" appTilt [tiltMax]="7" appReveal [revealDelay]="(i % 9) * 45" (click)="open.set(i)" [attr.aria-label]="'Open ' + g.title">
               <app-food-art [tone]="g.tone" [seed]="g.id" [src]="g.image" [alt]="g.title" />
               <span class="tile__cap">{{ g.title }}</span>
             </button>

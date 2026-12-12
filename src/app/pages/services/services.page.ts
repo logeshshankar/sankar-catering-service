@@ -4,19 +4,21 @@ import { CtaBand } from '../../components/cta-band/cta-band';
 import { FoodArt } from '../../shared/components/food-art';
 import { Icon } from '../../shared/components/icon';
 import { PageHeader } from '../../shared/components/page-header';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { TiltDirective } from '../../shared/directives/tilt.directive';
 import { SERVICES } from '../../data/services.data';
 
 @Component({
   selector: 'app-services-page',
-  imports: [RouterLink, PageHeader, FoodArt, Icon, CtaBand],
+  imports: [RouterLink, PageHeader, FoodArt, Icon, CtaBand, TiltDirective, RevealDirective],
   template: `
     <app-page-header title="Catering for every occasion" lead="Eight ways we cook, serve and set up. Every menu is built around your guests, your venue and your timing." />
 
     <section class="section">
       <div class="container list">
         @for (s of services; track s.slug; let i = $index) {
-          <article class="row" [class.flip]="i % 2 === 1" [id]="s.slug">
-            <div class="row__img"><app-food-art [tone]="s.tone" [seed]="i + 40" [src]="s.image" [alt]="s.title" /></div>
+          <article class="row" [class.flip]="i % 2 === 1" [id]="s.slug" appReveal>
+            <div class="row__img" appTilt [tiltMax]="6"><app-food-art [tone]="s.tone" [seed]="i + 40" [src]="s.image" [alt]="s.title" /></div>
             <div class="row__body">
               <span class="row__icon"><app-icon [name]="s.icon" [size]="26" /></span>
               <h2>{{ s.title }}</h2>

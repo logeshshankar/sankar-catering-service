@@ -5,18 +5,20 @@ import { FoodArt } from '../../shared/components/food-art';
 import { Icon } from '../../shared/components/icon';
 import { PageHeader } from '../../shared/components/page-header';
 import { SectionHeading } from '../../shared/components/section-heading';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { TiltDirective } from '../../shared/directives/tilt.directive';
 import type { IconName } from '../../data/icons.data';
 
 @Component({
   selector: 'app-about-page',
-  imports: [RouterLink, PageHeader, SectionHeading, FoodArt, Icon, CtaBand],
+  imports: [RouterLink, PageHeader, SectionHeading, FoodArt, Icon, CtaBand, TiltDirective, RevealDirective],
   template: `
     <app-page-header title="Our story" lead="Regional recipes, small-batch masalas and a crew that treats your guests like family." />
 
     <section class="section">
       <div class="container two">
-        <div class="img arch"><app-food-art tone="south" [seed]="12" src="images/south-indian-breakfast.webp" alt="A South Indian breakfast of idli, dosa and filter coffee" /></div>
-        <div>
+        <div class="img arch" appTilt [tiltMax]="6" appReveal><app-food-art tone="south" [seed]="12" src="images/south-indian-breakfast.webp" alt="A South Indian breakfast of idli, dosa and filter coffee" /></div>
+        <div appReveal [revealDelay]="120">
           <h2>How Sankar started</h2>
           <p>Sankar began in a home kitchen, cooking for relatives at festivals and weddings. Word spread from one family function to the next, and the kitchen grew without changing its habits: cook in small batches, taste everything, serve it hot.</p>
           <p>Today a team of cooks, servers and planners handles events of every size. The recipes still come from the regions our cooks grew up in, from Chettinad to Hyderabad to Kerala.</p>
@@ -36,8 +38,8 @@ import type { IconName } from '../../data/icons.data';
       <div class="container">
         <app-section-heading title="What we stand by" />
         <div class="grid grid--4">
-          @for (v of values; track v.title) {
-            <div class="value">
+          @for (v of values; track v.title; let i = $index) {
+            <div class="value" appTilt [tiltMax]="5" [tiltGlare]="0.16" appReveal [revealDelay]="i * 70">
               <app-icon [name]="v.icon" [size]="30" />
               <h3>{{ v.title }}</h3>
               <p>{{ v.text }}</p>
@@ -58,13 +60,13 @@ import type { IconName } from '../../data/icons.data';
             }
           </ol>
         </div>
-        <div class="img arch"><app-food-art tone="meals" [seed]="21" src="images/north-indian-spread.webp" alt="A spread of freshly cooked curries, rice and breads" /></div>
+        <div class="img arch" appTilt [tiltMax]="6" appReveal><app-food-art tone="meals" [seed]="21" src="images/north-indian-spread.webp" alt="A spread of freshly cooked curries, rice and breads" /></div>
       </div>
     </section>
 
     <section class="section">
       <div class="container two">
-        <div class="img arch"><app-food-art tone="corporate" [seed]="8" src="images/wedding-buffet.webp" alt="Buffet stations set up for a large event" /></div>
+        <div class="img arch" appTilt [tiltMax]="6" appReveal><app-food-art tone="corporate" [seed]="8" src="images/wedding-buffet.webp" alt="Buffet stations set up for a large event" /></div>
         <div>
           <h2>Quality and service you can count on</h2>
           <ul class="checks">

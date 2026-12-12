@@ -84,6 +84,40 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .arch { border-radius: 999px 999px 22px 22px; overflow: hidden; }
 
+/* Subtle 3D depth: pointer tilt + scroll reveal */
+[appTilt] {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+[appTilt].is-tilting { transition: transform 0.12s ease-out; }
+[appTilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    230px circle at var(--tilt-x, 50%) var(--tilt-y, 50%),
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0) 62%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+[appTilt].is-tilting::after { opacity: var(--tilt-glare, 0.22); }
+
+[appReveal] {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 30px, -40px) rotateX(7deg);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[appReveal].is-revealed { opacity: 1; transform: none; }
+
 /* Forms */
 .field { display: grid; gap: 0.4rem; margin-bottom: 1.1rem; }
 .field label { font-weight: 600; font-size: 0.95rem; }
@@ -98,4 +132,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+  [appReveal] { opacity: 1; transform: none; transition: none; }
+  [appTilt] { transform: none !important; }
+  [appTilt]::after { display: none; }
 }

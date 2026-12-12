@@ -9,25 +9,28 @@
       </div>
     </div>
 
-    <div class="hero__plate">
-      <img
-        src="images/hero-thali.webp"
-        srcset="images/hero-thali-800.webp 800w, images/hero-thali.webp 1200w"
-        sizes="(max-width: 900px) 90vw, 520px"
-        width="1200"
-        height="900"
-        alt="A South Indian thali of curries, rice and vegetables on a brass plate"
-        fetchpriority="high"
-        decoding="async"
-      />
+    <div class="hero__stage">
+      <span class="hero__orbit" aria-hidden="true"></span>
+      <div class="hero__plate" appTilt [tiltMax]="10" [tiltGlare]="0">
+        <img
+          src="images/hero-thali.webp"
+          srcset="images/hero-thali-800.webp 800w, images/hero-thali.webp 1200w"
+          sizes="(max-width: 900px) 90vw, 520px"
+          width="1200"
+          height="900"
+          alt="A South Indian thali of curries, rice and vegetables on a brass plate"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section section--paper about">
   <div class="container about__grid">
-    <div class="about__img arch"><app-food-art tone="wedding" [seed]="31" src="images/wedding-feast.webp" alt="A South Indian wedding feast served on banana leaves with curries, rice and sweets" /></div>
-    <div>
+    <div class="about__img arch" appTilt [tiltMax]="6" appReveal><app-food-art tone="wedding" [seed]="31" src="images/wedding-feast.webp" alt="A South Indian wedding feast served on banana leaves with curries, rice and sweets" /></div>
+    <div appReveal [revealDelay]="120">
       <h2>A kitchen that feeds guests the way it feeds family.</h2>
       <p>Sankar began with one rule: if we would not serve it at our own table, it does not leave the kitchen. Our cooks work from regional recipes, grind their masalas in small batches and prepare every event menu on the morning itself.</p>
       <p>Whether it is a banana-leaf sadhya or a live dosa counter, we plan the food, the service and the timing so you can spend the day with your guests.</p>
@@ -40,7 +43,7 @@
   <div class="container">
     <app-section-heading title="Catering for every kind of celebration" lead="Pick the occasion and we will shape the menu, service style and timing around it." />
     <div class="grid grid--4">
-      @for (s of services; track s.slug) { <app-service-card [service]="s" /> }
+      @for (s of services; track s.slug; let i = $index) { <app-service-card [service]="s" appReveal [revealDelay]="i * 80" /> }
     </div>
     <p class="more"><a routerLink="/services" class="btn btn--dark">See all {{ serviceCount }} services</a></p>
   </div>
@@ -50,7 +53,7 @@
   <div class="container">
     <app-section-heading title="Dishes our guests ask about" lead="A taste of the signature menu. The full range is on the menu page, and every item can be tailored to your event." />
     <div class="grid grid--4">
-      @for (d of dishes; track d.name; let i = $index) { <app-dish-card [dish]="d" [seed]="i + 3" /> }
+      @for (d of dishes; track d.name; let i = $index) { <app-dish-card [dish]="d" [seed]="i + 3" appReveal [revealDelay]="i * 80" /> }
     </div>
     <p class="more"><a routerLink="/menu" class="btn btn--primary">Browse the full menu</a></p>
   </div>
@@ -60,8 +63,8 @@
   <div class="container">
     <app-section-heading title="Why families and companies come back" />
     <div class="grid grid--4 reasons">
-      @for (r of reasons; track r.title) {
-        <div class="reason">
+      @for (r of reasons; track r.title; let i = $index) {
+        <div class="reason" appTilt [tiltMax]="4" [tiltGlare]="0.16" appReveal [revealDelay]="i * 70">
           <app-icon [name]="r.icon" [size]="34" />
           <h3>{{ r.title }}</h3>
           <p>{{ r.text }}</p>
@@ -75,8 +78,8 @@
   <div class="container">
     <app-section-heading title="Kind words from the tables we have served" />
     <div class="grid grid--3">
-      @for (t of testimonials; track t.name) {
-        <figure class="quote">
+      @for (t of testimonials; track t.name; let i = $index) {
+        <figure class="quote" appTilt [tiltMax]="4" [tiltGlare]="0.16" appReveal [revealDelay]="i * 80">
           <div class="stars" role="img" aria-label="Five stars">
             @for (n of [1, 2, 3, 4, 5]; track n) { <app-icon name="star" [size]="18" /> }
           </div>
@@ -93,7 +96,7 @@
     <app-section-heading title="From our kitchens and events" />
     <div class="mosaic">
       @for (g of gallery; track g.id; let i = $index) {
-        <a routerLink="/gallery" class="mosaic__item" [class.big]="i === 0" [attr.aria-label]="g.title">
+        <a routerLink="/gallery" class="mosaic__item" [class.big]="i === 0" [attr.aria-label]="g.title" appTilt [tiltMax]="7" appReveal [revealDelay]="i * 55">
           <app-food-art [tone]="g.tone" [seed]="g.id" [src]="g.image" [alt]="g.title" />
         </a>
       }

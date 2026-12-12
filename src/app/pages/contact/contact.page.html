@@ -2,7 +2,7 @@
 
 <section class="section">
   <div class="container layout">
-    <aside class="info">
+    <aside class="info" appReveal>
       <h2>Talk to us</h2>
       <ul>
         <li><span class="ic"><app-icon name="phone" /></span><div><strong>Phone</strong><a [href]="site.phoneHref">{{ site.phoneDisplay }}</a></div></li>
@@ -13,7 +13,7 @@
       </ul>
     </aside>
 
-    <div class="panel">
+    <div class="panel" appReveal [revealDelay]="100">
       <div class="chips tabs" role="group" aria-label="Form type">
         <button type="button" class="chip" [attr.aria-pressed]="tab() === 'enquiry'" (click)="tab.set('enquiry'); notice.set('')">Catering enquiry</button>
         <button type="button" class="chip" [attr.aria-pressed]="tab() === 'message'" (click)="tab.set('message'); notice.set('')">General message</button>

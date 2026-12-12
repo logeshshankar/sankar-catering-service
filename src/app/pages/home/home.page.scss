@@ -2,11 +2,25 @@
 .hero__grid { display: grid; gap: 2.5rem; align-items: center; }
 .hero__copy h1 { margin-bottom: 0.35em; color: var(--forest); }
 .hero__copy .lead { margin-bottom: 2rem; }
+.hero__stage { position: relative; width: min(520px, 100%); margin-inline: auto; perspective: 1200px; }
+.hero__orbit {
+  position: absolute; inset: -22px; border-radius: 50%;
+  border: 1.5px dashed rgba(201, 153, 47, 0.55);
+  animation: hero-orbit 46s linear infinite;
+  pointer-events: none;
+}
+.hero__orbit::before {
+  content: ''; position: absolute; inset: 18px; border-radius: 50%;
+  border: 1px solid rgba(30, 59, 43, 0.1);
+}
 .hero__plate {
-  width: min(520px, 100%); margin-inline: auto; aspect-ratio: 1; overflow: hidden; border-radius: 50%;
-  border: 8px solid rgba(201, 153, 47, 0.35); box-shadow: 0 28px 60px rgba(30, 59, 43, 0.22);
+  position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 50%;
+  border: 8px solid rgba(201, 153, 47, 0.35); background: var(--cream-2);
+  box-shadow: 0 28px 60px rgba(30, 59, 43, 0.22);
 }
 .hero__plate img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes hero-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hero__orbit { animation: none; } }
 @media (min-width: 900px) { .hero__grid { grid-template-columns: 1.05fr 0.95fr; } }
 
 .about__grid { display: grid; gap: 2.5rem; align-items: center; }

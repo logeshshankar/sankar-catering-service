@@ -3,13 +3,14 @@ import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/components/icon';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { EnquiryService } from '../../core/services/enquiry.service';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-cta-band',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, RevealDirective],
   template: `
     <section class="cta">
-      <div class="container cta__inner">
+      <div class="container cta__inner" appReveal>
         <div>
           <h2>{{ title() }}</h2>
           <p>Tell us the date, the number of guests and the kind of food you have in mind. We reply with a menu and a quote.</p>

@@ -1,9 +1,11 @@
 import { Component, input } from '@angular/core';
+import { RevealDirective } from '../directives/reveal.directive';
 
 @Component({
   selector: 'app-section-heading',
+  imports: [RevealDirective],
   template: `
-    <header [class.center]="center()">
+    <header appReveal [class.center]="center()">
       <h2>{{ title() }}</h2>
       @if (lead()) {
         <p class="lead">{{ lead() }}</p>

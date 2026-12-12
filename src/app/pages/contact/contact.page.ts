@@ -3,6 +3,7 @@ import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Icon } from '../../shared/components/icon';
 import { PageHeader } from '../../shared/components/page-header';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { SITE } from '../../core/config/site.config';
 import { EnquiryService } from '../../core/services/enquiry.service';
@@ -10,7 +11,7 @@ import { EVENT_TYPES } from '../../data/services.data';
 
 @Component({
   selector: 'app-contact-page',
-  imports: [ReactiveFormsModule, PageHeader, Icon],
+  imports: [ReactiveFormsModule, PageHeader, Icon, RevealDirective],
   templateUrl: './contact.page.html',
   styleUrl: './contact.page.scss',
 })

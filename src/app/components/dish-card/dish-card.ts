@@ -1,13 +1,14 @@
 import { Component, computed, input } from '@angular/core';
 import { FoodArt } from '../../shared/components/food-art';
+import { TiltDirective } from '../../shared/directives/tilt.directive';
 import { MENU_CATEGORIES } from '../../data/menu.data';
 import { Dish } from '../../shared/models';
 
 @Component({
   selector: 'app-dish-card',
-  imports: [FoodArt],
+  imports: [FoodArt, TiltDirective],
   template: `
-    <article class="dish">
+    <article class="dish" appTilt>
       <div class="dish__img"><app-food-art [tone]="tone()" [seed]="seed()" [src]="dish().image" [alt]="dish().name" /></div>
       <div class="dish__body">
         <h3>

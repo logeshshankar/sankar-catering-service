@@ -2,13 +2,14 @@ import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/components/icon';
 import { AnalyticsService } from '../../core/services/analytics.service';
+import { TiltDirective } from '../../shared/directives/tilt.directive';
 import { ServiceItem } from '../../shared/models';
 
 @Component({
   selector: 'app-service-card',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, TiltDirective],
   template: `
-    <article class="card">
+    <article class="card" appTilt>
       <span class="card__icon"><app-icon [name]="service().icon" [size]="26" /></span>
       <h3>{{ service().title }}</h3>
       <p>{{ service().summary }}</p>

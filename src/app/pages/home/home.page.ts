@@ -6,6 +6,8 @@ import { ServiceCard } from '../../components/service-card/service-card';
 import { FoodArt } from '../../shared/components/food-art';
 import { Icon } from '../../shared/components/icon';
 import { SectionHeading } from '../../shared/components/section-heading';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { TiltDirective } from '../../shared/directives/tilt.directive';
 import { GALLERY } from '../../data/gallery.data';
 import { DISHES } from '../../data/menu.data';
 import { SERVICES } from '../../data/services.data';
@@ -14,7 +16,7 @@ import type { IconName } from '../../data/icons.data';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, SectionHeading, ServiceCard, DishCard, FoodArt, Icon, CtaBand],
+  imports: [RouterLink, SectionHeading, ServiceCard, DishCard, FoodArt, Icon, CtaBand, TiltDirective, RevealDirective],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
