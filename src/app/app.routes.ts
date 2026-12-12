@@ -14,7 +14,11 @@ export const routes: Routes = [
       { path: 'menu', title: `Menu | ${brand}`, loadComponent: () => import('./pages/menu/menu.page').then((m) => m.MenuPage) },
       { path: 'gallery', title: `Gallery | ${brand}`, loadComponent: () => import('./pages/gallery/gallery.page').then((m) => m.GalleryPage) },
       { path: 'contact', title: `Contact | ${brand}`, loadComponent: () => import('./pages/contact/contact.page').then((m) => m.ContactPage) },
-      { path: '**', redirectTo: '' },
+      {
+        path: '**',
+        title: `Page not found | ${brand}`,
+        loadComponent: () => import('./pages/not-found/not-found.page').then((m) => m.NotFoundPage),
+      },
     ],
   },
 ];

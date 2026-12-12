@@ -23,7 +23,16 @@ let uid = 0;
   selector: 'app-food-art',
   template: `
     @if (src()) {
-      <img [src]="src()" [alt]="alt()" loading="lazy" />
+      <img
+        [src]="src()"
+        [attr.srcset]="srcset()"
+        [attr.sizes]="srcset() ? sizes() : null"
+        [attr.width]="width()"
+        [attr.height]="height()"
+        [alt]="alt()"
+        loading="lazy"
+        decoding="async"
+      />
     } @else {
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" [attr.aria-label]="alt()">
         <defs>
@@ -57,9 +66,17 @@ export class FoodArt {
   readonly seed = input(1);
   readonly src = input<string | undefined>(undefined);
   readonly alt = input('Illustration of a plated dish');
+  readonly width = input(1200);
+  readonly height = input(900);
+  readonly sizes = input('(max-width: 640px) 92vw, (max-width: 960px) 48vw, 600px');
 
   protected readonly gid = `fa-${uid++}`;
   protected readonly palette = computed(() => PALETTES[this.tone()]);
+  protected readonly srcset = computed(() => {
+    const src = this.src();
+    if (!src || !src.endsWith('.webp')) return null;
+    return `${src.replace(/\.webp$/, '-800.webp')} 800w, ${src} 1200w`;
+  });
 
   private rnd(n: number): number {
     const x = Math.sin(this.seed() * 97.13 + n * 13.37) * 10000;

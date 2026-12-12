@@ -12,14 +12,14 @@
       <span>Sankar <small>Catering</small></span>
     </a>
 
-    <nav class="nav" [class.nav--open]="menuOpen()" aria-label="Main">
+    <nav id="site-nav" class="nav" [class.nav--open]="menuOpen()" aria-label="Main">
       @for (l of links; track l.path) {
-        <a [routerLink]="l.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: l.exact }" (click)="close()">{{ l.label }}</a>
+        <a [routerLink]="l.path" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: l.exact }" (click)="close()">{{ l.label }}</a>
       }
       <a routerLink="/contact" class="btn btn--primary nav__cta" (click)="close()">Plan your event</a>
     </nav>
 
-    <button type="button" class="burger" [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu" (click)="toggle()">
+    <button #burger type="button" class="burger" [attr.aria-expanded]="menuOpen()" aria-controls="site-nav" aria-label="Toggle menu" (click)="toggle()">
       <app-icon [name]="menuOpen() ? 'x' : 'menu'" [size]="26" />
     </button>
   </div>
@@ -44,8 +44,8 @@
     <div>
       <h4>Contact</h4>
       <ul class="ftr__contact">
-        <li><app-icon name="phone" [size]="18" /><a [href]="site.phoneHref">{{ site.phoneDisplay }}</a></li>
-        <li><app-icon name="mail" [size]="18" /><a [href]="'mailto:' + site.email">{{ site.email }}</a></li>
+        <li><app-icon name="phone" [size]="18" /><a [href]="site.phoneHref" (click)="analytics.event('phone_click', { location: 'footer' })">{{ site.phoneDisplay }}</a></li>
+        <li><app-icon name="mail" [size]="18" /><a [href]="'mailto:' + site.email" (click)="analytics.event('email_click', { location: 'footer' })">{{ site.email }}</a></li>
         <li><app-icon name="map-pin" [size]="18" /><span>{{ site.addressLines.join(', ') }}</span></li>
         <li><app-icon name="clock" [size]="18" /><span>{{ site.hours }}</span></li>
       </ul>
@@ -54,6 +54,6 @@
   <div class="container ftr__legal">&copy; {{ year }} {{ site.name }}. All rights reserved.</div>
 </footer>
 
-<a class="fab" [href]="enquiry.whatsappHello()" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+<a class="fab" [href]="enquiry.whatsappHello()" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" (click)="analytics.event('whatsapp_click', { location: 'floating_button' })">
   <app-icon name="message-circle" [size]="28" />
 </a>

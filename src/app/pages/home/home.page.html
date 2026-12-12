@@ -9,37 +9,24 @@
       </div>
     </div>
 
-    <svg class="hero__plate" viewBox="0 0 520 520" role="img" aria-label="A brass thali surrounded by bowls of curry, rice and sweets">
-      <defs>
-        <radialGradient id="brass" cx="35%" cy="30%" r="80%">
-          <stop offset="0" stop-color="#f1d98f" /><stop offset="0.6" stop-color="#c9992f" /><stop offset="1" stop-color="#8d6a1c" />
-        </radialGradient>
-      </defs>
-      <circle cx="262" cy="272" r="244" fill="#000" opacity="0.1" />
-      <circle cx="260" cy="260" r="244" fill="url(#brass)" />
-      <circle cx="260" cy="260" r="216" fill="#fbf7ec" />
-      <circle cx="260" cy="260" r="200" fill="none" stroke="#c9992f" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" />
-      @for (b of bowls; track b.i) {
-        <g class="bowl" [style.--i]="b.i">
-          <circle [attr.cx]="b.x" [attr.cy]="b.y" r="46" fill="url(#brass)" />
-          <circle [attr.cx]="b.x" [attr.cy]="b.y" r="36" [attr.fill]="b.fill" />
-          <circle [attr.cx]="b.x - 11" [attr.cy]="b.y - 12" r="9" fill="#fff" opacity="0.2" />
-        </g>
-      }
-      <g class="bowl" style="--i: 6">
-        <circle cx="260" cy="260" r="76" fill="url(#brass)" />
-        <circle cx="260" cy="260" r="64" fill="#f3ebd6" />
-        <circle cx="260" cy="260" r="48" fill="#e9c46a" />
-        <circle cx="244" cy="246" r="14" fill="#fff" opacity="0.25" />
-        <circle cx="270" cy="272" r="7" fill="#4f7a3a" /><circle cx="282" cy="250" r="5" fill="#b4502c" /><circle cx="248" cy="278" r="5" fill="#b4502c" />
-      </g>
-    </svg>
+    <div class="hero__plate">
+      <img
+        src="images/hero-thali.webp"
+        srcset="images/hero-thali-800.webp 800w, images/hero-thali.webp 1200w"
+        sizes="(max-width: 900px) 90vw, 520px"
+        width="1200"
+        height="900"
+        alt="A South Indian thali of curries, rice and vegetables on a brass plate"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
   </div>
 </section>
 
 <section class="section section--paper about">
   <div class="container about__grid">
-    <div class="about__img arch"><app-food-art tone="wedding" [seed]="31" alt="A wedding feast on banana leaves" /></div>
+    <div class="about__img arch"><app-food-art tone="wedding" [seed]="31" src="images/wedding-feast.webp" alt="A South Indian wedding feast served on banana leaves with curries, rice and sweets" /></div>
     <div>
       <h2>A kitchen that feeds guests the way it feeds family.</h2>
       <p>Sankar began with one rule: if we would not serve it at our own table, it does not leave the kitchen. Our cooks work from regional recipes, grind their masalas in small batches and prepare every event menu on the morning itself.</p>
@@ -55,7 +42,7 @@
     <div class="grid grid--4">
       @for (s of services; track s.slug) { <app-service-card [service]="s" /> }
     </div>
-    <p class="more"><a routerLink="/services" class="btn btn--dark">See all eight services</a></p>
+    <p class="more"><a routerLink="/services" class="btn btn--dark">See all {{ serviceCount }} services</a></p>
   </div>
 </section>
 
@@ -90,7 +77,7 @@
     <div class="grid grid--3">
       @for (t of testimonials; track t.name) {
         <figure class="quote">
-          <div class="stars" aria-label="Five stars">
+          <div class="stars" role="img" aria-label="Five stars">
             @for (n of [1, 2, 3, 4, 5]; track n) { <app-icon name="star" [size]="18" /> }
           </div>
           <blockquote>{{ t.quote }}</blockquote>

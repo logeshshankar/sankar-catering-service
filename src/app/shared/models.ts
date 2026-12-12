@@ -14,6 +14,8 @@ export interface ServiceItem {
   summary: string;
   includes: string[];
   tone: ArtTone;
+  /** Optional photo in /public/images; the illustrated plate is used when absent. */
+  image?: string;
 }
 
 export interface MenuCategory { id: MenuCategoryId; label: string; tone: ArtTone }

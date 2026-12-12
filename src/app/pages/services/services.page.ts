@@ -16,7 +16,7 @@ import { SERVICES } from '../../data/services.data';
       <div class="container list">
         @for (s of services; track s.slug; let i = $index) {
           <article class="row" [class.flip]="i % 2 === 1" [id]="s.slug">
-            <div class="row__img"><app-food-art [tone]="s.tone" [seed]="i + 40" [alt]="s.title" /></div>
+            <div class="row__img"><app-food-art [tone]="s.tone" [seed]="i + 40" [src]="s.image" [alt]="s.title" /></div>
             <div class="row__body">
               <span class="row__icon"><app-icon [name]="s.icon" [size]="26" /></span>
               <h2>{{ s.title }}</h2>

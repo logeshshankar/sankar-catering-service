@@ -6,6 +6,9 @@ out-tsc/
 .sass-cache/
 coverage/
 tmp/
+test-results/
+playwright-report/
+blob-report/
 
 # Environment secrets
 .env

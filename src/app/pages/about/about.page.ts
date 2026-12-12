@@ -15,7 +15,7 @@ import type { IconName } from '../../data/icons.data';
 
     <section class="section">
       <div class="container two">
-        <div class="img arch"><app-food-art tone="south" [seed]="12" alt="A South Indian breakfast spread" /></div>
+        <div class="img arch"><app-food-art tone="south" [seed]="12" src="images/south-indian-breakfast.webp" alt="A South Indian breakfast of idli, dosa and filter coffee" /></div>
         <div>
           <h2>How Sankar started</h2>
           <p>Sankar began in a home kitchen, cooking for relatives at festivals and weddings. Word spread from one family function to the next, and the kitchen grew without changing its habits: cook in small batches, taste everything, serve it hot.</p>
@@ -58,13 +58,13 @@ import type { IconName } from '../../data/icons.data';
             }
           </ol>
         </div>
-        <div class="img arch"><app-food-art tone="meals" [seed]="21" alt="Fresh vegetables and spices" /></div>
+        <div class="img arch"><app-food-art tone="meals" [seed]="21" src="images/north-indian-spread.webp" alt="A spread of freshly cooked curries, rice and breads" /></div>
       </div>
     </section>
 
     <section class="section">
       <div class="container two">
-        <div class="img arch"><app-food-art tone="corporate" [seed]="8" alt="Service crew at a buffet" /></div>
+        <div class="img arch"><app-food-art tone="corporate" [seed]="8" src="images/wedding-buffet.webp" alt="Buffet stations set up for a large event" /></div>
         <div>
           <h2>Quality and service you can count on</h2>
           <ul class="checks">

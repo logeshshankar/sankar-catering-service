@@ -14,6 +14,7 @@ import { MenuCategoryId } from '../../shared/models';
 
     <section class="section">
       <div class="container">
+        <h2 class="sr-only">Dishes</h2>
         <div class="filters">
           <div class="chips" role="group" aria-label="Menu categories">
             <button type="button" class="chip" [attr.aria-pressed]="category() === 'all'" (click)="category.set('all')">All</button>

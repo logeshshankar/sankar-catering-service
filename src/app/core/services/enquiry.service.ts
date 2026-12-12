@@ -9,9 +9,16 @@ export interface EnquiryValues {
   eventDate: string;
   guests: string;
   message: string;
+  /** Honeypot field; real visitors leave it empty. */
+  website?: string;
 }
 
-/** Builds WhatsApp and email links. Nothing is sent from this site (there is no backend). */
+export interface EnquiryResult {
+  ok: boolean;
+  message?: string;
+}
+
+/** Builds WhatsApp and email links, and optionally posts the enquiry to a small server endpoint. */
 @Injectable({ providedIn: 'root' })
 export class EnquiryService {
   whatsappLink(text: string): string {
@@ -39,5 +46,33 @@ export class EnquiryService {
     ]
       .filter(Boolean)
       .join('\n');
+  }
+
+  /** Sends the enquiry to the configured endpoint, if one is set. */
+  async submitEnquiry(v: EnquiryValues): Promise<EnquiryResult> {
+    if (!SITE.enquiryEndpoint) {
+      return { ok: false, message: 'Direct sending is not configured. Please use WhatsApp or email.' };
+    }
+
+    const response = await fetch(SITE.enquiryEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(v),
+    });
+
+    if (response.ok) return { ok: true };
+
+    let message = '';
+    try {
+      const body = (await response.json()) as { error?: string };
+      message = body.error ?? '';
+    } catch {
+      // The endpoint might not return JSON; the status code is enough to explain the fallback.
+    }
+
+    return {
+      ok: false,
+      message: message || `The enquiry could not be sent (${response.status}). Please use WhatsApp or email.`,
+    };
   }
 }

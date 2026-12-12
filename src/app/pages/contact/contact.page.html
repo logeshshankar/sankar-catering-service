@@ -20,32 +20,45 @@
       </div>
 
       @if (tab() === 'enquiry') {
-        <form [formGroup]="enquiry" novalidate (ngSubmit)="sendWhatsApp()">
+        <form [formGroup]="enquiry" novalidate (ngSubmit)="sendEnquiry()">
+          <div class="hp" aria-hidden="true">
+            <label for="e-website">Website</label>
+            <input id="e-website" formControlName="website" tabindex="-1" autocomplete="off" />
+          </div>
           <div class="field-row">
             <div class="field">
               <label for="e-name">Your name</label>
-              <input id="e-name" formControlName="name" autocomplete="name" />
-              @if (showError('enquiry', 'name')) { <span class="error">Enter your name.</span> }
+              <input id="e-name" formControlName="name" autocomplete="name" maxlength="80" required
+                [attr.aria-invalid]="showError('enquiry', 'name')"
+                [attr.aria-describedby]="showError('enquiry', 'name') ? 'e-name-error' : null" />
+              @if (showError('enquiry', 'name')) { <span class="error" id="e-name-error" role="alert">Enter your name.</span> }
             </div>
             <div class="field">
               <label for="e-phone">Phone number</label>
-              <input id="e-phone" type="tel" formControlName="phone" autocomplete="tel" />
-              @if (showError('enquiry', 'phone')) { <span class="error">Enter a valid phone number, for example +91 98765 43210.</span> }
+              <input id="e-phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="20" required
+                [attr.aria-invalid]="showError('enquiry', 'phone')"
+                [attr.aria-describedby]="showError('enquiry', 'phone') ? 'e-phone-hint e-phone-error' : 'e-phone-hint'" />
+              <span class="hint-inline" id="e-phone-hint">8–15 digits, with an optional leading +.</span>
+              @if (showError('enquiry', 'phone')) { <span class="error" id="e-phone-error" role="alert">Enter 8–15 digits, for example 9876543210 or +919876543210.</span> }
             </div>
           </div>
           <div class="field">
             <label for="e-email">Email (optional)</label>
-            <input id="e-email" type="email" formControlName="email" autocomplete="email" />
-            @if (showError('enquiry', 'email')) { <span class="error">Enter a valid email address.</span> }
+            <input id="e-email" type="email" formControlName="email" autocomplete="email" maxlength="120"
+              [attr.aria-invalid]="showError('enquiry', 'email')"
+              [attr.aria-describedby]="showError('enquiry', 'email') ? 'e-email-error' : null" />
+            @if (showError('enquiry', 'email')) { <span class="error" id="e-email-error" role="alert">Enter a valid email address.</span> }
           </div>
           <div class="field-row">
             <div class="field">
               <label for="e-type">Event type</label>
-              <select id="e-type" formControlName="eventType">
+              <select id="e-type" formControlName="eventType" required
+                [attr.aria-invalid]="showError('enquiry', 'eventType')"
+                [attr.aria-describedby]="showError('enquiry', 'eventType') ? 'e-type-error' : null">
                 <option value="" disabled>Choose one</option>
                 @for (t of eventTypes; track t) { <option [value]="t">{{ t }}</option> }
               </select>
-              @if (showError('enquiry', 'eventType')) { <span class="error">Choose an event type.</span> }
+              @if (showError('enquiry', 'eventType')) { <span class="error" id="e-type-error" role="alert">Choose an event type.</span> }
             </div>
             <div class="field">
               <label for="e-date">Event date</label>
@@ -54,40 +67,55 @@
           </div>
           <div class="field">
             <label for="e-guests">Number of guests</label>
-            <input id="e-guests" inputmode="numeric" formControlName="guests" />
-            @if (showError('enquiry', 'guests')) { <span class="error">Enter the approximate number of guests, as digits.</span> }
+            <input id="e-guests" inputmode="numeric" formControlName="guests" maxlength="5" required
+              [attr.aria-invalid]="showError('enquiry', 'guests')"
+              [attr.aria-describedby]="showError('enquiry', 'guests') ? 'e-guests-error' : null" />
+            @if (showError('enquiry', 'guests')) { <span class="error" id="e-guests-error" role="alert">Enter the approximate number of guests, as digits.</span> }
           </div>
           <div class="field">
             <label for="e-msg">Message</label>
-            <textarea id="e-msg" rows="4" formControlName="message" placeholder="Venue, preferred dishes, dietary needs..."></textarea>
+            <textarea id="e-msg" rows="4" maxlength="1000" formControlName="message" placeholder="Venue, preferred dishes, dietary needs..."></textarea>
           </div>
           <div class="btn-row">
-            <button type="submit" class="btn btn--whatsapp"><app-icon name="message-circle" [size]="20" /> Send on WhatsApp</button>
-            <button type="button" class="btn btn--ghost" style="color: var(--forest)" (click)="sendEnquiryEmail()"><app-icon name="mail" [size]="20" /> Send by email</button>
+            <button type="submit" class="btn btn--primary" [disabled]="submitting()">
+              <app-icon name="send" [size]="20" /> {{ submitting() ? 'Sending…' : 'Send enquiry' }}
+            </button>
+            <button type="button" class="btn btn--whatsapp" (click)="sendWhatsApp()"><app-icon name="message-circle" [size]="20" /> WhatsApp</button>
+            <button type="button" class="btn btn--ghost" style="color: var(--forest)" (click)="sendEnquiryEmail()"><app-icon name="mail" [size]="20" /> Email</button>
+            <button type="button" class="btn btn--ghost" style="color: var(--forest)" (click)="copyEnquiry()"><app-icon name="clipboard" [size]="20" /> Copy details</button>
           </div>
         </form>
       } @else {
         <form [formGroup]="message" novalidate (ngSubmit)="sendMessageEmail()">
           <div class="field">
             <label for="m-name">Your name</label>
-            <input id="m-name" formControlName="name" autocomplete="name" />
-            @if (showError('message', 'name')) { <span class="error">Enter your name.</span> }
+            <input id="m-name" formControlName="name" autocomplete="name" maxlength="80" required
+              [attr.aria-invalid]="showError('message', 'name')"
+              [attr.aria-describedby]="showError('message', 'name') ? 'm-name-error' : null" />
+            @if (showError('message', 'name')) { <span class="error" id="m-name-error" role="alert">Enter your name.</span> }
           </div>
           <div class="field">
             <label for="m-email">Email</label>
-            <input id="m-email" type="email" formControlName="email" autocomplete="email" />
-            @if (showError('message', 'email')) { <span class="error">Enter a valid email address.</span> }
+            <input id="m-email" type="email" formControlName="email" autocomplete="email" maxlength="120" required
+              [attr.aria-invalid]="showError('message', 'email')"
+              [attr.aria-describedby]="showError('message', 'email') ? 'm-email-error' : null" />
+            @if (showError('message', 'email')) { <span class="error" id="m-email-error" role="alert">Enter a valid email address.</span> }
           </div>
           <div class="field">
             <label for="m-msg">Message</label>
-            <textarea id="m-msg" rows="5" formControlName="message"></textarea>
-            @if (showError('message', 'message')) { <span class="error">Write a short message.</span> }
+            <textarea id="m-msg" rows="5" maxlength="1000" formControlName="message" required
+              [attr.aria-invalid]="showError('message', 'message')"
+              [attr.aria-describedby]="showError('message', 'message') ? 'm-msg-error' : null"></textarea>
+            @if (showError('message', 'message')) { <span class="error" id="m-msg-error" role="alert">Write a short message.</span> }
           </div>
-          <button type="submit" class="btn btn--dark"><app-icon name="send" [size]="20" /> Send by email</button>
+          <div class="btn-row">
+            <button type="submit" class="btn btn--dark"><app-icon name="send" [size]="20" /> Send by email</button>
+            <button type="button" class="btn btn--ghost" style="color: var(--forest)" (click)="copyMessage()"><app-icon name="clipboard" [size]="20" /> Copy message</button>
+          </div>
         </form>
       }
 
-      <p class="hint">This website has no server. Sending opens WhatsApp or your email app with your details filled in, and you press send there.</p>
+      <p class="hint">Send directly from this form, or use WhatsApp, email or copy for your own records. If direct sending is unavailable, we will say so and you can use one of the other options.</p>
       @if (notice()) { <p class="notice" role="status">{{ notice() }}</p> }
     </div>
   </div>

@@ -10,17 +10,21 @@ import { GalleryItem } from '../../shared/models';
   host: { '(document:keydown)': 'onKey($event)' },
   template: `
     @if (current(); as item) {
-      <div class="lb" role="dialog" aria-modal="true" [attr.aria-label]="item.title" (click)="close()">
-        <figure class="lb__panel" (click)="$event.stopPropagation()">
-          <div class="lb__img"><app-food-art [tone]="item.tone" [seed]="item.id" [src]="item.image" [alt]="item.title" /></div>
+      <!-- The backdrop is a mouse convenience; the Close button and Escape provide keyboard access. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
+      <div #dialog class="lb" role="dialog" aria-modal="true" [attr.aria-label]="item.title" (click)="onBackdropClick($event)">
+        <figure class="lb__panel">
+          <div class="lb__img"><app-food-art [tone]="item.tone" [seed]="item.id" [src]="item.image" [alt]="item.title" sizes="min(900px, 100vw)" /></div>
           <figcaption>
             <h3>{{ item.title }}</h3>
             <p>{{ item.caption }}</p>
           </figcaption>
         </figure>
         <button #closeBtn type="button" class="lb__btn lb__close" aria-label="Close" (click)="close(); $event.stopPropagation()"><app-icon name="x" /></button>
-        <button type="button" class="lb__btn lb__prev" aria-label="Previous image" (click)="step(-1); $event.stopPropagation()"><app-icon name="chevron-left" [size]="28" /></button>
-        <button type="button" class="lb__btn lb__next" aria-label="Next image" (click)="step(1); $event.stopPropagation()"><app-icon name="chevron-right" [size]="28" /></button>
+        @if (items().length > 1) {
+          <button type="button" class="lb__btn lb__prev" aria-label="Previous image" (click)="step(-1); $event.stopPropagation()"><app-icon name="chevron-left" [size]="28" /></button>
+          <button type="button" class="lb__btn lb__next" aria-label="Next image" (click)="step(1); $event.stopPropagation()"><app-icon name="chevron-right" [size]="28" /></button>
+        }
       </div>
     }
   `,
@@ -46,6 +50,7 @@ export class Lightbox {
   readonly index = model<number | null>(null);
 
   private readonly doc = inject(DOCUMENT);
+  private readonly dialog = viewChild<ElementRef<HTMLElement>>('dialog');
   private readonly closeBtn = viewChild<ElementRef<HTMLButtonElement>>('closeBtn');
 
   protected readonly current = computed(() => {
@@ -53,15 +58,34 @@ export class Lightbox {
     return i === null ? null : (this.items()[i] ?? null);
   });
 
+  /** Separate from `current` so stepping between images does not re-run the open/close cleanup. */
+  private readonly isOpen = computed(() => this.current() !== null);
+
   constructor() {
-    effect(() => {
-      const open = this.current() !== null;
-      this.doc.body.style.overflow = open ? 'hidden' : '';
-      if (open) queueMicrotask(() => this.closeBtn()?.nativeElement.focus());
+    effect((onCleanup) => {
+      const body = this.doc.body;
+      if (!this.isOpen()) {
+        body.style.overflow = '';
+        return;
+      }
+
+      const previouslyFocused = this.doc.activeElement as HTMLElement | null;
+      body.style.overflow = 'hidden';
+      queueMicrotask(() => this.closeBtn()?.nativeElement.focus());
+
+      onCleanup(() => {
+        body.style.overflow = '';
+        // Return focus to the tile that opened the dialog, unless the user has already moved on.
+        queueMicrotask(() => previouslyFocused?.focus?.());
+      });
     });
   }
 
   close(): void { this.index.set(null); }
+
+  protected onBackdropClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.close();
+  }
 
   step(delta: number): void {
     const i = this.index();
@@ -70,9 +94,32 @@ export class Lightbox {
   }
 
   onKey(e: KeyboardEvent): void {
-    if (this.index() === null) return;
+    if (!this.isOpen()) return;
     if (e.key === 'Escape') this.close();
     else if (e.key === 'ArrowRight') this.step(1);
     else if (e.key === 'ArrowLeft') this.step(-1);
+    else if (e.key === 'Tab') this.trapFocus(e);
+  }
+
+  /** Keeps Tab and Shift+Tab inside the dialog. */
+  private trapFocus(e: KeyboardEvent): void {
+    const root = this.dialog()?.nativeElement;
+    if (!root) return;
+    const focusable = Array.from(
+      root.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+    ).filter((el) => !el.hasAttribute('disabled') && el.getClientRects().length > 0);
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = this.doc.activeElement;
+
+    if (e.shiftKey && (active === first || !root.contains(active))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (active === last || !root.contains(active))) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 }

@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/components/icon';
+import { AnalyticsService } from '../../core/services/analytics.service';
 import { ServiceItem } from '../../shared/models';
 
 @Component({
@@ -11,7 +12,8 @@ import { ServiceItem } from '../../shared/models';
       <span class="card__icon"><app-icon [name]="service().icon" [size]="26" /></span>
       <h3>{{ service().title }}</h3>
       <p>{{ service().summary }}</p>
-      <a [routerLink]="['/contact']" [queryParams]="{ event: service().eventType }" class="card__link">
+      <a [routerLink]="['/contact']" [queryParams]="{ event: service().eventType }" class="card__link"
+        (click)="analytics.event('service_enquiry', { service: service().slug })">
         Ask about {{ service().eventType.toLowerCase() }} menus
         <app-icon name="arrow-right" [size]="18" />
       </a>
@@ -28,4 +30,5 @@ import { ServiceItem } from '../../shared/models';
 })
 export class ServiceCard {
   readonly service = input.required<ServiceItem>();
+  protected readonly analytics = inject(AnalyticsService);
 }
